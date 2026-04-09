@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Math Equation Solver</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <h1>Math Solver</h1>
+            <p>Draw your equation below and AI will solve it.</p>
+        </header>
+
+        <main>
+            <div class="canvas-container">
+                <canvas id="board" width="800" height="400"></canvas>
+            </div>
+            
+            <div class="controls">
+                <div class="tool-group">
+                    <button id="pen-btn" class="btn btn-tool active">Pen</button>
+                    <button id="eraser-btn" class="btn btn-tool">Eraser</button>
+                </div>
+                <div class="action-group">
+                    <button id="clear-btn" class="btn btn-secondary">Clear</button>
+                    <button id="solve-btn" class="btn btn-primary">Solve</button>
+                </div>
+            </div>
+
+            <div class="result-card" id="result-card">
+                <div class="result-header">Result</div>
+                <div class="result-content">
+                    <span id="equation-display">--</span> 
+                    <span class="equals">=</span> 
+                    <span id="result-display" class="highlight">--</span>
+                </div>
+            </div>
+        </main>
+        
+        <div id="loading" class="loading-overlay hidden">
+            <div class="spinner"></div>
+            <p>Solving...</p>
+        </div>
+    </div>
+    
+    <script src="app.js"></script>
+</body>
+</html>
