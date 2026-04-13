@@ -8,6 +8,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
+from math import factorial
 
 app = FastAPI()
 
@@ -21,12 +22,28 @@ app.add_middleware(
 
 model = None
 # class names from training notebook
-class_names = ['(', ')', '+', '-', '0', '1', '2', '3', '4', '5', '6', '7', '8', '9', '=', 'times']
+class_names = ['!',
+                '(',
+                ')',
+                '+',
+                '-',
+                '0',
+                '1',
+                '2',
+                '3',
+                '4',
+                '5',
+                '6',
+                '7',
+                '8',
+                '9',
+                'div',
+                'times']
 
 @app.on_event("startup")
 def load_model():
     global model
-    model = tf.keras.models.load_model('equation-model.keras')
+    model = tf.keras.models.load_model('new_model.keras')
 
 class ImageData(BaseModel):
     image: str # base64 encoded image
@@ -122,6 +139,7 @@ def predict_equation(data: ImageData):
         keep_boxes.sort(key=lambda b: b[0])
         
         equation_str = ""
+        print_str = ""
         
         for (x, y, w, h) in keep_boxes:
             crop = img[y:y+h, x:x+w]
@@ -132,21 +150,54 @@ def predict_equation(data: ImageData):
             prediction = model.predict(batch, verbose=0)
             predicted_class_index = np.argmax(prediction[0])
             predicted_class = class_names[predicted_class_index]
+            print_str += predicted_class
+
+            if predicted_class == '!':
+                num_str = ""
+                paren_count = 0
+                
+                # Backtrack through the string safely
+                while len(equation_str) > 0:
+                    last_char = equation_str[-1]
+                    
+                    if last_char == ')':
+                        # We hit a closing parenthesis, track it and remove it
+                        paren_count += 1
+                        equation_str = equation_str[:-1]
+                    elif last_char.isdigit():
+                        # Extract the digit
+                        num_str = last_char + num_str
+                        equation_str = equation_str[:-1]
+                    elif last_char == '(' and paren_count > 0:
+                        # We hit a matching opening parenthesis, remove it
+                        paren_count -= 1
+                        equation_str = equation_str[:-1]
+                        # If we've closed the block we were looking at, stop backtracking
+                        if paren_count == 0:
+                            break
+                    else:
+                        # Stop if we hit a math operator (+, -) or an unmatched (
+                        break
+                
+                if num_str:
+                    fact_result = factorial(int(num_str))
+                    equation_str += str(fact_result)
+                
+                continue
             
             equation_str += predicted_class
-            
-        parsed_str = equation_str.replace('times', '*')
         
-        # Since "=" might be drawn, evaluate what is before the "=" 
-        # or maybe the user calculates something and puts "="
-        calc_str = parsed_str.replace('=', '')
+        print_str = print_str.replace('times', '*').replace('div', '/')
+
+        parsed_str = equation_str.replace('times', '*').replace('div', '/')
+        
         
         try:
-            result = str(eval(calc_str))
+            result = str(eval(parsed_str))
         except Exception:
             result = "Error"
             
-        return {"equation": parsed_str, "result": result}
+        return {"equation": print_str, "result": result}
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
 
