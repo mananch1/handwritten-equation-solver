@@ -4,7 +4,7 @@ This is an interactive web application that allows users to seamlessly draw simp
 
 ## Key Features
 - **Frontend Canvas:** Sleek, dynamic glassmorphic interface boasting dark-mode elements and built-in Pen and Eraser switching.
-- **Deep Learning Accuracy:** Predicts bounding-boxed handwritten characters mapping to digits `0-9` and mathematical operators logic `+ - = *`. 
+- **Deep Learning Accuracy:** Predicts bounding-boxed handwritten characters mapping to digits `0-9` and mathematical operators logic `+ - / * !`. 
 - **Computer Vision Pipeline:** Resizes arrays cleanly into `45x45` grayscale snippets with Adaptive Thresholding and inverse binaries directly imitating the original MNIST-like training set rules.
 - **FastAPI Backend:** Extremely fast and efficient local REST API serving routing the whole infrastructure statically locally.
 

@@ -183,7 +183,7 @@ def predict_equation(data: ImageData):
                     fact_result = factorial(int(num_str))
                     equation_str += str(fact_result)
                 
-                continue
+                continue    
             
             equation_str += predicted_class
         
