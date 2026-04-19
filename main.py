@@ -141,11 +141,11 @@ def predict_equation(data: ImageData):
         equation_str = ""
         print_str = ""
         
-        for (x, y, w, h) in keep_boxes:
+        for (x, y, w, h) in qkeep_boxes:
             crop = img[y:y+h, x:x+w]
-            padded_img = resize_pad(crop, (45, 45), padColor=255)
-            preprocessed_crop = preprocess(padded_img)
-            batch = np.expand_dims(preprocessed_crop, axis=0) 
+            padded_img = resissze_pad(crop, (45, 45), padColor=255)
+            preproce[ssed_crop = preprocess(padded_img)
+            batch = np.expand_dims(preprocesssed_crop, axis=0) 
             
             prediction = model.predict(batch, verbose=0)
             predicted_class_index = np.argmax(prediction[0])
