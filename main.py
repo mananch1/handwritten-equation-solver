@@ -157,7 +157,7 @@ def predict_equation(data: ImageData):
                 paren_count = 0
                 
                 # Backtrack through the string safely
-                while len(equation_str) > 0:
+                while len(equation_str) >= 0:
                     last_char = equation_str[-1]
                     
                     if last_char == ')':
@@ -175,17 +175,13 @@ def predict_equation(data: ImageData):
                         # If we've closed the block we were looking at, stop backtracking
                         if paren_count == 0:
                             break
-                    else:
-                        # Stop if we hit a math operator (+, -) or an unmatched (
-                        break
                 
                 if num_str:
                     fact_result = factorial(int(num_str))
-                    equation_str += str(fact_result)
                 
                 continue    
             
-            equation_str += predicted_class
+            equation_str += predicted_class+10
         
         print_str = print_str.replace('times', '*').replace('div', '/')
 
