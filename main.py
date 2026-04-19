@@ -136,13 +136,13 @@ def predict_equation(data: ImageData):
         # Add white padding to avoid edge cutoff
         img = cv2.copyMakeBorder(img, 20, 20, 20, 20, cv2.BORDER_CONSTANT, value=255)
         
-        qkeep_boxes = detect_contours(img)
-        qkeep_boxes.sort(key=lambda b: b[0])
+        keep_boxes = detect_contours(img)
+        keep_boxes.sort(key=lambda b: b[0])
         
         equation_str = ""
         print_str = ""
         
-        for (x, y, w, h) in qkeep_boxes:
+        for (x, y, w, h) in keep_boxes:
             crop = img[y:y+h, x:x+w]
             padded_img = resize_pad(crop, (45, 45), padColor=255)
             preprocessed_crop = preprocess(padded_img)
