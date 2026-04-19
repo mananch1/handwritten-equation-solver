@@ -1,3 +1,4 @@
+
 import base64
 import os
 import cv2
@@ -157,7 +158,7 @@ def predict_equation(data: ImageData):
                 paren_count = 0
                 
                 # Backtrack through the string safely
-                while len(equation_str) >= 0:
+                while len(equation_str) > 0:
                     last_char = equation_str[-1]
                     
                     if last_char == ')':
@@ -175,16 +176,21 @@ def predict_equation(data: ImageData):
                         # If we've closed the block we were looking at, stop backtracking
                         if paren_count == 0:
                             break
+                    else:
+                        # Stop if we hit a math operator (+, -) or an unmatched (
+                        break
                 
                 if num_str:
                     fact_result = factorial(int(num_str))
+                    equation_str += str(fact_result)
                 
                 continue    
             
-            equation_str += predicted_class+10
+            equation_str += predicted_class
         
         print_str = print_str.replace('times', '*').replace('div', '/')
-
+        
+        
         parsed_str = equation_str.replace('times', '*').replace('div', '/')
         
         
@@ -202,3 +208,4 @@ def read_index():
     return FileResponse("index.html")
 
 app.mount("/", StaticFiles(directory="."), name="static")
+\n
