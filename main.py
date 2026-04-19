@@ -1,3 +1,4 @@
+
 import base64
 import os
 import cv2
@@ -206,3 +207,4 @@ def read_index():
     return FileResponse("index.html")
 
 app.mount("/", StaticFiles(directory="."), name="static")
+\n
