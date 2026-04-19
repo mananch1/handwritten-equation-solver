@@ -1,3 +1,4 @@
+
 import base64
 import os
 import cv2
@@ -188,7 +189,8 @@ def predict_equation(data: ImageData):
             equation_str += predicted_class
         
         print_str = print_str.replace('times', '*').replace('div', '/')
-
+        
+        
         parsed_str = equation_str.replace('times', '*').replace('div', '/')
         
         
@@ -206,3 +208,4 @@ def read_index():
     return FileResponse("index.html")
 
 app.mount("/", StaticFiles(directory="."), name="static")
+\n
